@@ -1,0 +1,166 @@
+# Prompt para Criação de Landing Page - Pedagogia (Mobile-First)
+
+Crie uma landing page de vendas completa e responsiva para um produto digital de pedagogia, com foco total em **mobile-first**. A página deve ser moderna, profissional e otimizada para conversão em dispositivos móveis.
+
+## 🎨 Paleta de Cores (Tema Pedagogia)
+
+**Cores Principais:**
+- Primary: #7C3AED (Roxo vibrante educacional)
+- Secondary: #EC4899 (Rosa pedagógico)
+- Accent: #F59E0B (Amarelo/laranja para destaques)
+- Success: #10B981 (Verde para CTAs positivos)
+- Background: #F9FAFB (Cinza claro suave)
+- Text: #1F2937 (Cinza escuro para legibilidade)
+- Light Purple: #EDE9FE (Roxo claro para seções alternadas)
+
+## 📱 Estrutura da Página (Mobile-First)
+
+### 1. **HEADER/HERO SECTION**
+- Badge de oferta limitada no topo (piscando/animado): "✨ DESCONTO ESPECIAL SÓ HOJE • 01/12/2025"
+- Título principal grande e impactante: "+200 Dinâmicas Interativas de Pedagogia"
+- Subtítulo com bônus: "+ BÔNUS EXCLUSIVOS"
+- Parágrafo descritivo curto explicando o benefício principal
+- Imagem/mockup do celular mostrando o material (lado direito flutuante)
+- CTA primário roxo chamativo: "QUERO APROVEITAR"
+
+### 2. **SEÇÃO: O QUE VOCÊ VAI RECEBER**
+- Título centralizado: "O Que Você **Vai Receber**?" (palavra "Vai" em roxo)
+- Número gigante destacado: "+400" em roxo vibrante
+- Subtítulo: "Atividades, Dinâmicas e Materiais Completos em PDF"
+- Lista com ícones de check (✓) em roxo:
+  - +200 Dinâmicas práticas de pedagogia
+  - +100 Atividades educativas para imprimir
+  - +100 Atividades de traçado e coordenação
+  - Flashcards pedagógicos completos
+  - Alinhado à BNCC
+  - Acesso digital para celular, tablet ou computador
+
+### 3. **SEÇÃO: POR QUE ESCOLHER**
+- Título: "Por que escolher as Dinâmicas de Pedagogia?"
+- Grid 2x2 de cards com ícones e benefícios:
+  - **Fácil adaptação à sua realidade** (ícone: ✏️ azul)
+  - **Totalmente alinhado à BNCC** (ícone: ✓ verde)
+  - **Atualizações mensais** (ícone: 📚 amarelo)
+  - **Materiais criados para facilitar** (ícone: ❤️ vermelho)
+
+### 4. **SEÇÃO: BÔNUS EXCLUSIVOS**
+- Badge superior: "LIBERADO HOJE"
+- Título: "Receba 5 Bônus Incríveis **GRÁTIS!**"
+- Carrossel horizontal (scroll suave) de 5 cards:
+  - Cada card com: imagem preview, título do bônus, descrição curta, valor tachado
+  - Card 1: +120 Atividades de Caligrafia (R$ 47)
+  - Card 2: +30 Atividades Lúdicas de Labirinto (R$ 37)
+  - Card 3: +50 Atividades de Leitura Inicial (R$ 47)
+  - Card 4: +50 Desenhos Temáticos (R$ 37)
+  - Card 5: 10 Certificados para Alunos (R$ 27)
+- Total dos bônus destacado: "Total dos bônus: **R$195** — HOJE GRÁTIS!"
+- CTA secundário: "Quero todos bônus: **R$27** → TUDO DE UMA VEZ"
+
+### 5. **COUNTDOWN TIMER**
+- Seção vermelha/urgência com contador regressivo
+- "OFERTA LIMITADA — TERMINA EM:"
+- Timer grande: [07] HORAS [01] MINUTOS [54] SEGUNDOS
+- Fundo vermelho/rosa vibrante
+
+### 6. **SEÇÃO: PLANOS/PREÇOS**
+- Título: "Escolha Seu Pacote"
+- Subtítulo: "Acesso imediato e garantia de 7 dias"
+
+**Card 1 - Pacote Básico:**
+- Fundo branco, borda roxo claro
+- Badge: "Pacote Básico"
+- Preço: De ~~R$47~~ por **R$10**
+- Texto: "pagamento único"
+- Lista de benefícios (checks verdes)
+- CTA: "QUERO O BÁSICO" (botão verde claro)
+
+**Card 2 - Premium (Destaque):**
+- Badge superior: "🔥 MAIS VENDIDO"
+- Fundo gradiente roxo suave
+- Badge: "Pacote Premium Completo"
+- Preço: De ~~R$293~~ por **R$27**
+- Lista completa de benefícios + bônus
+- Seção "BÔNUS INCLUÍDOS" com ícones
+- CTA: "QUERO O PREMIUM" (botão roxo vibrante, maior)
+
+### 7. **SEÇÃO: DEPOIMENTOS**
+- Título: "O que nossos clientes dizem:"
+- Carrossel de 3 cards de depoimentos:
+  - Foto circular do cliente
+  - Aspas de citação
+  - Texto do depoimento
+  - Nome e função/descrição
+  - 5 estrelas em amarelo
+
+**Depoimentos:**
+1. Marina Souza - Professora de Educação Infantil
+2. Carla Menezes - Mãe educadora
+3. João Henrique - Pai de aluna de 7 anos
+
+### 8. **SEÇÃO: SOBRE A CRIADORA**
+- Título: "Material Desenvolvido pela Profª Helena Martins"
+- Foto circular da professora (lado esquerdo)
+- Breve descrição da especialista
+- Lista de credenciais com badges coloridos:
+  - Pós-graduação em Pedagogia
+  - Pós-graduação em Educação Lúdica
+  - Especialização em BNCC
+  - Atividades testadas em sala de aula
+
+### 9. **SEÇÃO: FAQ (PERGUNTAS FREQUENTES)**
+- Título: "Perguntas Frequentes"
+- Accordions expansíveis (+ / -) com:
+  - Como recebo o material?
+  - Para quais idades é indicado?
+  - O material é compatível com a BNCC?
+  - Preciso ser pedagogo para aplicar?
+  - Tem garantia?
+  - Serve para pais iniciantes?
+- CTA final embaixo: "NÃO TENHO DÚVIDAS, QUERO COMPRAR AGORA"
+
+### 10. **FOOTER**
+- Fundo escuro (#1F2937)
+- Texto branco pequeno
+- Copyright: "Pacote Pedagógico © 2025. Todos os direitos reservados."
+- "Produto digital — acesso enviado por e-mail."
+
+## 🎯 Requisitos Técnicos
+
+- **Framework:** React com Hooks
+- **Estilização:** Tailwind CSS (classes utilitárias apenas)
+- **Ícones:** Lucide React
+- **Responsividade:** Mobile-first (320px+), tablet (768px+), desktop (1024px+)
+- **Animações:** Transições suaves, fade-in ao scroll, hover states
+- **Interatividade:**
+  - Countdown timer funcional
+  - Accordions no FAQ
+  - Carrossel de bônus com scroll horizontal
+  - Carrossel de depoimentos
+  - Botões com estados hover e active
+  - Smooth scroll para CTAs
+- **Performance:** Carregamento otimizado, lazy loading de imagens
+
+## 💡 Detalhes Importantes
+
+- Use imagens placeholder com cores da paleta pedagógica
+- Todos os CTAs devem ter estados hover e animações sutis
+- Números e valores em destaque (tamanho grande, cores vibrantes)
+- Espaçamento generoso entre seções (mobile-friendly)
+- Tipografia clara e hierarquia visual bem definida
+- Preços tachados visualmente destacados
+- Badges e tags coloridos para chamar atenção
+- Microanimações em elementos-chave (badges piscando, botões com pulse)
+
+## 🚀 Objetivo da Página
+
+Criar uma experiência de conversão otimizada para mobile que:
+- Comunique valor imediato
+- Crie urgência com countdown e oferta limitada
+- Demonstre autoridade com depoimentos e credenciais
+- Remova objeções com FAQ completo
+- Facilite a decisão com comparação de pacotes clara
+- Mantenha o usuário engajado com design atrativo e moderno
+
+---
+
+**LEMBRE-SE:** A página deve ser totalmente funcional, com componentes React organizados, código limpo e comentado, e pronta para uso imediato no Replit.
