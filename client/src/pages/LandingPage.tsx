@@ -409,11 +409,16 @@ export default function LandingPage() {
               viewport={{ once: true }}
               className="bg-white rounded-3xl p-1 border-2 border-ped-primary shadow-2xl relative z-10"
             >
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-6 py-1 rounded-full text-sm font-bold shadow-md flex items-center gap-1 w-max">
-                <Zap className="w-3 h-3 fill-white" /> +2725 pessoas escolheram
+              <div className="absolute -top-4 left-0 right-0 flex flex-col items-center z-20 pointer-events-none">
+                <div className="bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-6 py-1 rounded-full text-sm font-bold shadow-md flex items-center gap-1 w-max mb-1">
+                  <Zap className="w-3 h-3 fill-white" /> MAIS VENDIDO
+                </div>
+                <div className="bg-white text-ped-primary border border-ped-primary/20 px-3 py-0.5 rounded-full text-[10px] font-bold shadow-sm uppercase tracking-wide">
+                  +2725 pessoas escolheram
+                </div>
               </div>
 
-              <div className="bg-gradient-to-b from-ped-light/50 to-white rounded-[20px] p-8">
+              <div className="bg-gradient-to-b from-ped-light/50 to-white rounded-[20px] p-8 pt-10">
                 <h3 className="text-2xl font-bold text-ped-primary mb-2">Pacote Premium Completo</h3>
                 <div className="flex items-end gap-2 mb-4">
                   <span className="text-gray-400 line-through text-lg">R$ 293</span>
