@@ -53,11 +53,11 @@ const FloatingBadge = () => (
   <motion.div 
     initial={{ y: -20, opacity: 0 }}
     animate={{ y: 0, opacity: 1 }}
-    className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50"
+    className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[90%] md:w-auto"
   >
-    <div className="bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-4 py-2 rounded-full shadow-lg text-xs font-bold flex items-center gap-2 animate-pulse">
-      <Zap className="w-3 h-3 fill-yellow-300 text-yellow-300" />
-      DESCONTO ESPECIAL SÓ HOJE • 01/12/2025
+    <div className="bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-6 py-3 md:px-8 md:py-4 rounded-full shadow-2xl text-sm md:text-base font-black flex items-center justify-center gap-3 animate-pulse border-2 border-white/20 w-full">
+      <Zap className="w-5 h-5 fill-yellow-300 text-yellow-300 shrink-0" />
+      <span className="truncate">DESCONTO ESPECIAL SÓ HOJE • 01/12/2025</span>
     </div>
   </motion.div>
 );
@@ -177,14 +177,26 @@ export default function LandingPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative hidden md:block"
           >
-            <div className="relative mx-auto w-[280px] h-[580px] bg-gray-900 rounded-[40px] border-[8px] border-gray-900 shadow-2xl overflow-hidden">
-              <img src={heroMockup} alt="App Screenshot" className="w-full h-full object-cover" />
+            {/* VSL Video Mockup - Desktop */}
+            <div className="relative mx-auto w-full max-w-[500px] aspect-video bg-gray-900 rounded-2xl shadow-2xl overflow-hidden border-4 border-white/50 group cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
+                 <div className="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
+                 <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border-2 border-white/50">
+                    <div className="w-0 h-0 border-t-[15px] border-t-transparent border-l-[25px] border-l-white border-b-[15px] border-b-transparent ml-2"></div>
+                 </div>
+              </div>
+              <div className="absolute bottom-4 left-4 right-4">
+                 <div className="h-1 bg-white/30 rounded-full overflow-hidden">
+                    <div className="h-full w-1/3 bg-ped-accent"></div>
+                 </div>
+              </div>
             </div>
+            
             {/* Floating elements */}
             <motion.div 
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-20 -left-10 bg-white p-4 rounded-2xl shadow-lg flex items-center gap-3"
+              className="absolute -top-6 -left-10 bg-white p-4 rounded-2xl shadow-lg flex items-center gap-3"
             >
               <div className="bg-green-100 p-2 rounded-full"><Check className="w-5 h-5 text-green-600" /></div>
               <div>
@@ -192,24 +204,17 @@ export default function LandingPage() {
                 <p className="text-xs text-gray-500">100% Alinhado</p>
               </div>
             </motion.div>
-
-            <motion.div 
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-32 -right-5 bg-white p-4 rounded-2xl shadow-lg flex items-center gap-3"
-            >
-              <div className="bg-purple-100 p-2 rounded-full"><Download className="w-5 h-5 text-ped-primary" /></div>
-              <div>
-                <p className="font-bold text-gray-900 text-sm">PDFs</p>
-                <p className="text-xs text-gray-500">Prontos para imprimir</p>
-              </div>
-            </motion.div>
           </motion.div>
           
-          {/* Mobile Image */}
-          <div className="md:hidden flex justify-center mt-8">
-             <div className="relative w-[220px] h-[450px] bg-gray-900 rounded-[30px] border-[6px] border-gray-900 shadow-2xl overflow-hidden transform rotate-3">
-              <img src={heroMockup} alt="App Screenshot" className="w-full h-full object-cover" />
+          {/* Mobile VSL Video Mockup */}
+          <div className="md:hidden flex justify-center mt-8 w-full">
+             <div className="relative w-full aspect-video bg-gray-900 rounded-xl shadow-xl overflow-hidden border-2 border-white/50 group">
+               <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
+                 <div className="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
+                 <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white/50">
+                    <div className="w-0 h-0 border-t-[12px] border-t-transparent border-l-[20px] border-l-white border-b-[12px] border-b-transparent ml-1"></div>
+                 </div>
+               </div>
             </div>
           </div>
         </div>
@@ -265,21 +270,23 @@ export default function LandingPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: "Fácil adaptação", desc: "A qualquer nível escolar", icon: Pencil, color: "bg-blue-100 text-blue-600" },
-              { title: "Compatível BNCC", desc: "Desenvolva as competências", icon: ShieldCheck, color: "bg-green-100 text-green-600" },
-              { title: "Atualizações", desc: "Novos materiais todo mês", icon: RefreshCw, color: "bg-yellow-100 text-yellow-600" },
-              { title: "Atividades Corretas", desc: "Criadas para facilitar", icon: Heart, color: "bg-red-100 text-red-600" }
+              { title: "Fácil adaptação", desc: "Use na escola ou em casa", icon: Shapes, color: "bg-blue-500" },
+              { title: "Compatível BNCC", desc: "Material alinhado com a Base Nacional Comum Curricular", icon: Award, color: "bg-green-500" },
+              { title: "Atualizações Mensais", desc: "Novas atividades todos os meses, sem custo adicional", icon: Layout, color: "bg-yellow-500" },
+              { title: "Atividades certeiras", desc: "Criadas para facilitar a vida de quem ensina", icon: Heart, color: "bg-red-500" }
             ].map((feature, i) => (
               <motion.div 
                 key={i}
                 whileHover={{ y: -5 }}
-                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all"
+                className="bg-white p-6 rounded-2xl shadow-md border border-gray-100 hover:shadow-xl transition-all flex items-start gap-4"
               >
-                <div className={`w-12 h-12 ${feature.color} rounded-xl flex items-center justify-center mb-4`}>
-                  <feature.icon className="w-6 h-6" />
+                <div className={`w-14 h-14 shrink-0 ${feature.color} rounded-2xl flex items-center justify-center shadow-lg`}>
+                  <feature.icon className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="font-bold text-lg text-gray-900 mb-1">{feature.title}</h3>
-                <p className="text-sm text-gray-500">{feature.desc}</p>
+                <div className="text-left">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2 leading-tight">{feature.title}</h3>
+                  <p className="text-sm text-gray-500 leading-snug">{feature.desc}</p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -296,32 +303,35 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          {/* Mobile: Stacked Vertical */}
-          <div className="flex flex-col gap-6 md:hidden">
-            {[
-              { title: "Caligrafia", price: "R$ 47", img: bonusCalligraphy, items: "+120 Atividades" },
-              { title: "Labirintos", price: "R$ 37", img: bonusMaze, items: "+30 Atividades" },
-              { title: "Leitura Inicial", price: "R$ 47", img: bonusReading, items: "+50 Atividades" },
-              { title: "Desenhos", price: "R$ 37", img: bonusDrawings, items: "+60 Desenhos" },
-              { title: "Certificados", price: "R$ 27", img: bonusCertificate, items: "10 Modelos" },
-            ].map((bonus, i) => (
-              <Card key={i} className="border-0 shadow-lg overflow-hidden">
-                <div className="flex items-center">
-                  <div className="w-32 h-32 bg-gray-100 relative shrink-0">
-                    <img src={bonus.img} alt={bonus.title} className="w-full h-full object-cover" />
-                  </div>
-                  <CardContent className="p-4 flex-1">
-                    <p className="text-xs font-bold text-ped-primary mb-1">{bonus.items}</p>
-                    <h3 className="font-bold text-gray-900 text-lg mb-1 leading-tight">{bonus.title}</h3>
-                    <div className="flex items-center gap-2">
-                       <span className="text-sm text-gray-400 line-through font-medium">Valor: {bonus.price}</span>
-                       <Badge className="bg-green-500 hover:bg-green-600 text-[10px] px-1.5 py-0 h-5">GRÁTIS</Badge>
+            {/* Mobile: Stacked Vertical */}
+            <div className="flex flex-col gap-8 md:hidden">
+              {[
+                { title: "Caligrafia", price: "R$ 47", img: bonusCalligraphy, items: "+120 Atividades" },
+                { title: "Labirintos", price: "R$ 37", img: bonusMaze, items: "+30 Atividades" },
+                { title: "Leitura Inicial", price: "R$ 47", img: bonusReading, items: "+50 Atividades" },
+                { title: "Desenhos", price: "R$ 37", img: bonusDrawings, items: "+60 Desenhos" },
+                { title: "Certificados", price: "R$ 27", img: bonusCertificate, items: "10 Modelos" },
+              ].map((bonus, i) => (
+                <Card key={i} className="border-0 shadow-xl overflow-hidden rounded-3xl">
+                  <div className="flex flex-col">
+                    <div className="w-full h-48 bg-gray-100 relative">
+                      <img src={bonus.img} alt={bonus.title} className="w-full h-full object-cover" />
+                      <div className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+                        GRÁTIS
+                      </div>
                     </div>
-                  </CardContent>
-                </div>
-              </Card>
-            ))}
-          </div>
+                    <CardContent className="p-6 bg-white">
+                      <p className="text-sm font-bold text-ped-primary mb-2 uppercase tracking-wide">{bonus.items}</p>
+                      <h3 className="font-black text-gray-900 text-2xl mb-3 leading-tight">{bonus.title}</h3>
+                      <div className="flex items-center gap-3">
+                         <span className="text-lg text-gray-400 line-through font-medium">De: {bonus.price}</span>
+                         <span className="text-lg font-bold text-green-600">Por: R$ 0,00</span>
+                      </div>
+                    </CardContent>
+                  </div>
+                </Card>
+              ))}
+            </div>
 
           {/* Desktop: Carousel */}
           <div className="hidden md:block">
@@ -365,7 +375,7 @@ export default function LandingPage() {
             </p>
             <Button 
               onClick={scrollToPricing}
-              className="bg-ped-accent hover:bg-ped-accent/90 text-white font-black text-lg md:text-xl rounded-full px-8 py-8 shadow-xl shadow-ped-accent/30 transform hover:scale-105 transition-all w-full md:w-auto animate-pulse"
+              className="bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 hover:from-purple-700 hover:to-red-700 text-white font-black text-lg md:text-2xl rounded-full px-10 py-10 shadow-2xl shadow-pink-500/40 transform hover:scale-105 transition-all w-full md:w-auto animate-pulse border-4 border-white/20"
             >
               QUERO TODOS OS BÔNUS AGORA
             </Button>
@@ -398,20 +408,20 @@ export default function LandingPage() {
             <p className="text-gray-600 text-lg">Acesso imediato e garantia de 7 dias</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div className="grid md:grid-cols-2 gap-8 items-start">
             {/* Basic Plan */}
             <motion.div 
               whileHover={{ y: -5 }}
-              className="bg-white rounded-3xl p-8 md:p-10 border-2 border-gray-100 shadow-lg"
+              className="bg-white rounded-3xl p-8 md:p-10 border-2 border-gray-100 shadow-lg text-center mt-0 md:mt-8"
             >
               <h3 className="text-2xl font-bold text-gray-900 mb-2">Pacote Básico</h3>
-              <div className="flex items-end gap-2 mb-4">
+              <div className="flex items-end justify-center gap-2 mb-4">
                 <span className="text-gray-400 line-through text-xl">R$ 47</span>
                 <span className="text-5xl font-black text-green-500">R$ 10</span>
               </div>
               <p className="text-sm text-gray-500 uppercase font-bold tracking-wider mb-8">Pagamento Único</p>
 
-              <ul className="space-y-5 mb-10">
+              <ul className="space-y-5 mb-10 text-left inline-block mx-auto">
                 <li className="flex items-start gap-3 text-base md:text-lg text-gray-700">
                   <Check className="w-6 h-6 text-green-500 shrink-0" />
                   <span>+200 Dinâmicas Interativas de Pedagogia</span>
@@ -571,9 +581,9 @@ export default function LandingPage() {
       {/* FAQ */}
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Perguntas Frequentes</h2>
+          <h2 className="text-4xl md:text-5xl font-black text-center text-gray-900 mb-16 tracking-tight">Perguntas Frequentes</h2>
 
-          <Accordion type="single" collapsible className="w-full space-y-4">
+          <Accordion type="single" collapsible className="w-full space-y-6">
             {[
               { q: "Como recebo o material?", a: "O acesso é enviado imediatamente para o seu e-mail após a confirmação do pagamento. Todo material é digital em PDF." },
               { q: "Para quais idades serve?", a: "O material é focado na educação infantil e alfabetização, ideal para crianças de 3 a 8 anos de idade." },
@@ -581,22 +591,22 @@ export default function LandingPage() {
               { q: "Tem garantia?", a: "Sim, oferecemos garantia incondicional de 7 dias. Se não gostar, devolvemos 100% do seu dinheiro." },
               { q: "Serve para pais iniciantes?", a: "Com certeza! As atividades são auto-explicativas e qualquer pai ou mãe consegue aplicar em casa." }
             ].map((item, i) => (
-              <AccordionItem key={i} value={`item-${i}`} className="border border-gray-200 rounded-xl px-4 bg-gray-50 data-[state=open]:bg-white data-[state=open]:shadow-md transition-all">
-                <AccordionTrigger className="hover:no-underline text-left font-bold text-gray-800 py-4">
+              <AccordionItem key={i} value={`item-${i}`} className="border-2 border-gray-100 rounded-2xl px-6 bg-gray-50 data-[state=open]:bg-white data-[state=open]:shadow-xl data-[state=open]:border-ped-primary/20 transition-all">
+                <AccordionTrigger className="hover:no-underline text-left font-bold text-gray-900 py-6 text-lg md:text-xl">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-600 pb-4">
+                <AccordionContent className="text-gray-600 pb-6 text-base md:text-lg leading-relaxed">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
 
-          <div className="mt-12 text-center">
+          <div className="mt-16 text-center">
              <Button 
                onClick={scrollToPricing}
                size="lg" 
-               className="bg-ped-secondary hover:bg-ped-secondary/90 text-white font-bold rounded-full px-10 py-6 shadow-lg shadow-ped-secondary/30"
+               className="bg-ped-secondary hover:bg-ped-secondary/90 text-white font-black text-xl md:text-2xl rounded-full px-12 py-8 shadow-2xl shadow-ped-secondary/40 transform hover:scale-105 transition-all"
              >
                NÃO TENHO DÚVIDAS, QUERO COMPRAR
              </Button>
