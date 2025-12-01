@@ -381,15 +381,19 @@ export default function LandingPage() {
               <ul className="space-y-4 mb-8">
                 <li className="flex items-start gap-3 text-sm text-gray-600">
                   <Check className="w-5 h-5 text-green-500 shrink-0" />
-                  <span>+100 Dinâmicas simples</span>
+                  <span>+200 Dinâmicas Interativas de Pedagogia</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-gray-600">
                   <Check className="w-5 h-5 text-green-500 shrink-0" />
-                  <span>Acesso vitalício</span>
+                  <span>Acesso imediato</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-gray-600">
                   <Check className="w-5 h-5 text-green-500 shrink-0" />
-                  <span>Navegação sem ads</span>
+                  <span>Compatível BNCC</span>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-gray-600">
+                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                  <span>Garantia de 7 dias</span>
                 </li>
               </ul>
 
@@ -405,8 +409,8 @@ export default function LandingPage() {
               viewport={{ once: true }}
               className="bg-white rounded-3xl p-1 border-2 border-ped-primary shadow-2xl relative z-10"
             >
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-6 py-1 rounded-full text-sm font-bold shadow-md flex items-center gap-1">
-                <Zap className="w-3 h-3 fill-white" /> MAIS VENDIDO
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-6 py-1 rounded-full text-sm font-bold shadow-md flex items-center gap-1 w-max">
+                <Zap className="w-3 h-3 fill-white" /> +2725 pessoas escolheram
               </div>
 
               <div className="bg-gradient-to-b from-ped-light/50 to-white rounded-[20px] p-8">
@@ -417,18 +421,19 @@ export default function LandingPage() {
                 </div>
                 <p className="text-xs text-gray-500 uppercase font-bold tracking-wider mb-8">Pagamento Único</p>
 
-                <ul className="space-y-4 mb-8">
+                <ul className="space-y-3 mb-8">
                   {[
-                    "+200 Dinâmicas interativas em Inglês/Pedagogia",
+                    "+200 Dinâmicas Interativas de Pedagogia",
                     "+100 Atividades de caligrafia para imprimir",
                     "+100 Atividades de raciocínio e labirinto",
                     "Flashcards dos tópicos",
-                    "Acesso completo a todos os bônus",
+                    "Acesso imediato",
+                    "Compatível com BNCC",
                     "Garantia de 7 dias incondicional",
-                    "Certificado de conclusão incluído"
+                    "Atualizações mensais"
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm font-medium text-gray-700">
-                      <div className="bg-ped-primary rounded-full p-0.5 mt-0.5">
+                      <div className="bg-ped-primary rounded-full p-0.5 mt-0.5 shrink-0">
                         <Check className="w-3 h-3 text-white" />
                       </div>
                       <span>{item}</span>
@@ -437,14 +442,24 @@ export default function LandingPage() {
                 </ul>
 
                 <div className="bg-yellow-50 rounded-xl p-4 mb-8 border border-yellow-100">
-                  <p className="text-xs font-bold text-yellow-700 mb-2 uppercase">Bônus Incluídos:</p>
-                  <div className="flex gap-2">
-                    {[1,2,3,4,5].map(i => (
-                      <div key={i} className="w-8 h-8 rounded bg-white border border-yellow-200 flex items-center justify-center shadow-sm">
-                        <Award className="w-4 h-4 text-yellow-500" />
-                      </div>
+                  <p className="text-xs font-bold text-yellow-700 mb-3 uppercase flex items-center gap-2">
+                    <Award className="w-4 h-4" />
+                    Bônus Incluídos:
+                  </p>
+                  <ul className="space-y-2">
+                    {[
+                      "BÔNUS: +120 Atividades de Caligrafia e Coordenação Motora",
+                      "BÔNUS: +30 Atividades Lúdicas de Labirinto",
+                      "BÔNUS: +50 Atividades de Leitura Inicial – Palavrinhas Simples (CVC adaptado para Pedagogia)",
+                      "BÔNUS: +50 Desenhos Temáticos para Colorir",
+                      "BÔNUS: 10 Certificados Pedagógicos para Alunos"
+                    ].map((bonus, i) => (
+                      <li key={i} className="text-xs text-gray-700 flex gap-2 items-start leading-relaxed">
+                        <span className="text-yellow-500 font-bold text-[10px] mt-[2px]">★</span>
+                        <span>{bonus.replace("BÔNUS: ", "")}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
                 <Button className="w-full bg-ped-primary hover:bg-ped-primary/90 text-white font-bold text-lg rounded-xl py-8 shadow-xl shadow-ped-primary/20 animate-pulse">
