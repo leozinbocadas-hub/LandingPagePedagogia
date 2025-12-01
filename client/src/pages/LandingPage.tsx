@@ -290,70 +290,103 @@ export default function LandingPage() {
       <section className="py-20 bg-gradient-to-b from-white to-ped-light/50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <Badge className="bg-ped-secondary hover:bg-ped-secondary mb-4">LIBERADO HOJE</Badge>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+            <Badge className="bg-ped-secondary hover:bg-ped-secondary mb-4 px-4 py-1 text-sm">LIBERADO HOJE</Badge>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
               Receba 5 Bônus Incríveis <span className="text-ped-secondary font-black">GRÁTIS!</span>
             </h2>
           </div>
 
-          <Carousel 
-            opts={{ align: "start", loop: true }}
-            className="w-full max-w-6xl mx-auto"
-          >
-            <CarouselContent className="-ml-4">
-              {[
-                { title: "Caligrafia", price: "R$ 47", img: bonusCalligraphy, items: "+120 Atividades" },
-                { title: "Labirintos", price: "R$ 37", img: bonusMaze, items: "+30 Atividades" },
-                { title: "Leitura Inicial", price: "R$ 47", img: bonusReading, items: "+50 Atividades" },
-                { title: "Desenhos", price: "R$ 37", img: bonusDrawings, items: "+60 Desenhos" },
-                { title: "Certificados", price: "R$ 27", img: bonusCertificate, items: "10 Modelos" },
-              ].map((bonus, i) => (
-                <CarouselItem key={i} className="pl-4 md:basis-1/3 lg:basis-1/4">
-                  <Card className="border-0 shadow-md overflow-hidden h-full">
-                    <div className="aspect-square bg-gray-100 relative overflow-hidden group">
-                      <img src={bonus.img} alt={bonus.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                      <div className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
-                        GRÁTIS
-                      </div>
+          {/* Mobile: Stacked Vertical */}
+          <div className="flex flex-col gap-6 md:hidden">
+            {[
+              { title: "Caligrafia", price: "R$ 47", img: bonusCalligraphy, items: "+120 Atividades" },
+              { title: "Labirintos", price: "R$ 37", img: bonusMaze, items: "+30 Atividades" },
+              { title: "Leitura Inicial", price: "R$ 47", img: bonusReading, items: "+50 Atividades" },
+              { title: "Desenhos", price: "R$ 37", img: bonusDrawings, items: "+60 Desenhos" },
+              { title: "Certificados", price: "R$ 27", img: bonusCertificate, items: "10 Modelos" },
+            ].map((bonus, i) => (
+              <Card key={i} className="border-0 shadow-lg overflow-hidden">
+                <div className="flex items-center">
+                  <div className="w-32 h-32 bg-gray-100 relative shrink-0">
+                    <img src={bonus.img} alt={bonus.title} className="w-full h-full object-cover" />
+                  </div>
+                  <CardContent className="p-4 flex-1">
+                    <p className="text-xs font-bold text-ped-primary mb-1">{bonus.items}</p>
+                    <h3 className="font-bold text-gray-900 text-lg mb-1 leading-tight">{bonus.title}</h3>
+                    <div className="flex items-center gap-2">
+                       <span className="text-sm text-gray-400 line-through font-medium">Valor: {bonus.price}</span>
+                       <Badge className="bg-green-500 hover:bg-green-600 text-[10px] px-1.5 py-0 h-5">GRÁTIS</Badge>
                     </div>
-                    <CardContent className="p-4">
-                      <p className="text-xs font-bold text-ped-primary mb-1">{bonus.items}</p>
-                      <h3 className="font-bold text-gray-900 mb-2 leading-tight">{bonus.title}</h3>
-                      <p className="text-sm text-gray-400 line-through font-medium">Valor: {bonus.price}</p>
-                    </CardContent>
-                  </Card>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <div className="hidden md:block">
+                  </CardContent>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Desktop: Carousel */}
+          <div className="hidden md:block">
+            <Carousel 
+              opts={{ align: "start", loop: true }}
+              className="w-full max-w-6xl mx-auto"
+            >
+              <CarouselContent className="-ml-4">
+                {[
+                  { title: "Caligrafia", price: "R$ 47", img: bonusCalligraphy, items: "+120 Atividades" },
+                  { title: "Labirintos", price: "R$ 37", img: bonusMaze, items: "+30 Atividades" },
+                  { title: "Leitura Inicial", price: "R$ 47", img: bonusReading, items: "+50 Atividades" },
+                  { title: "Desenhos", price: "R$ 37", img: bonusDrawings, items: "+60 Desenhos" },
+                  { title: "Certificados", price: "R$ 27", img: bonusCertificate, items: "10 Modelos" },
+                ].map((bonus, i) => (
+                  <CarouselItem key={i} className="pl-4 md:basis-1/3 lg:basis-1/4">
+                    <Card className="border-0 shadow-md overflow-hidden h-full transform hover:-translate-y-1 transition-transform duration-300">
+                      <div className="aspect-square bg-gray-100 relative overflow-hidden group">
+                        <img src={bonus.img} alt={bonus.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
+                          GRÁTIS
+                        </div>
+                      </div>
+                      <CardContent className="p-4">
+                        <p className="text-xs font-bold text-ped-primary mb-1">{bonus.items}</p>
+                        <h3 className="font-bold text-gray-900 mb-2 leading-tight text-lg">{bonus.title}</h3>
+                        <p className="text-sm text-gray-400 line-through font-medium">Valor: {bonus.price}</p>
+                      </CardContent>
+                    </Card>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
               <CarouselPrevious />
               <CarouselNext />
-            </div>
-          </Carousel>
+            </Carousel>
+          </div>
 
           <div className="text-center mt-12">
-            <p className="text-xl font-bold text-gray-600 mb-6">
-              Total dos bônus: <span className="text-gray-900 font-black line-through">R$195</span> <span className="text-ped-success">HOJE GRÁTIS!</span>
+            <p className="text-xl md:text-2xl font-bold text-gray-600 mb-6">
+              Total dos bônus: <span className="text-gray-900 font-black line-through">R$195</span> <span className="text-ped-success bg-green-100 px-2 py-1 rounded">HOJE GRÁTIS!</span>
             </p>
             <Button 
               onClick={scrollToPricing}
-              variant="outline" 
-              className="border-ped-primary text-ped-primary hover:bg-ped-primary hover:text-white font-bold rounded-full px-8"
+              className="bg-ped-accent hover:bg-ped-accent/90 text-white font-black text-lg md:text-xl rounded-full px-8 py-8 shadow-xl shadow-ped-accent/30 transform hover:scale-105 transition-all w-full md:w-auto animate-pulse"
             >
-              Quero todos bônus
+              QUERO TODOS OS BÔNUS AGORA
             </Button>
           </div>
         </div>
       </section>
 
       {/* COUNTDOWN SECTION */}
-      <section className="py-12 bg-red-500 text-white text-center">
+      <section className="py-12 bg-white text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <h3 className="text-xl font-bold mb-6 flex items-center justify-center gap-2">
-            <Clock className="w-6 h-6 animate-pulse" />
-            OFERTA LIMITADA — TERMINA EM:
-          </h3>
-          <CountdownTimer targetDate={targetDate} />
+          <div className="bg-red-500 text-white rounded-[2rem] p-8 md:p-12 shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+            <h3 className="text-xl md:text-2xl font-bold mb-6 flex flex-col md:flex-row items-center justify-center gap-2">
+              <div className="flex items-center gap-2">
+                <Clock className="w-8 h-8 animate-pulse" />
+                OFERTA LIMITADA
+              </div>
+              <span className="hidden md:inline">—</span>
+              <span>TERMINA EM:</span>
+            </h3>
+            <CountdownTimer targetDate={targetDate} />
+          </div>
         </div>
       </section>
 
@@ -361,43 +394,43 @@ export default function LandingPage() {
       <section id="pricing" className="py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Escolha Seu Pacote</h2>
-            <p className="text-gray-600">Acesso imediato e garantia de 7 dias</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Escolha Seu Pacote</h2>
+            <p className="text-gray-600 text-lg">Acesso imediato e garantia de 7 dias</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 items-center">
             {/* Basic Plan */}
             <motion.div 
               whileHover={{ y: -5 }}
-              className="bg-white rounded-3xl p-8 border-2 border-gray-100 shadow-lg"
+              className="bg-white rounded-3xl p-8 md:p-10 border-2 border-gray-100 shadow-lg"
             >
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Pacote Básico</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Pacote Básico</h3>
               <div className="flex items-end gap-2 mb-4">
-                <span className="text-gray-400 line-through text-lg">R$ 47</span>
-                <span className="text-4xl font-black text-green-500">R$ 10</span>
+                <span className="text-gray-400 line-through text-xl">R$ 47</span>
+                <span className="text-5xl font-black text-green-500">R$ 10</span>
               </div>
-              <p className="text-xs text-gray-500 uppercase font-bold tracking-wider mb-8">Pagamento Único</p>
+              <p className="text-sm text-gray-500 uppercase font-bold tracking-wider mb-8">Pagamento Único</p>
 
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3 text-sm text-gray-600">
-                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+              <ul className="space-y-5 mb-10">
+                <li className="flex items-start gap-3 text-base md:text-lg text-gray-700">
+                  <Check className="w-6 h-6 text-green-500 shrink-0" />
                   <span>+200 Dinâmicas Interativas de Pedagogia</span>
                 </li>
-                <li className="flex items-start gap-3 text-sm text-gray-600">
-                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                <li className="flex items-start gap-3 text-base md:text-lg text-gray-700">
+                  <Check className="w-6 h-6 text-green-500 shrink-0" />
                   <span>Acesso imediato</span>
                 </li>
-                <li className="flex items-start gap-3 text-sm text-gray-600">
-                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                <li className="flex items-start gap-3 text-base md:text-lg text-gray-700">
+                  <Check className="w-6 h-6 text-green-500 shrink-0" />
                   <span>Compatível BNCC</span>
                 </li>
-                <li className="flex items-start gap-3 text-sm text-gray-600">
-                  <Check className="w-5 h-5 text-green-500 shrink-0" />
+                <li className="flex items-start gap-3 text-base md:text-lg text-gray-700">
+                  <Check className="w-6 h-6 text-green-500 shrink-0" />
                   <span>Garantia de 7 dias</span>
                 </li>
               </ul>
 
-              <Button className="w-full bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl py-6 shadow-lg shadow-green-200">
+              <Button className="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-lg rounded-xl py-7 shadow-lg shadow-green-200">
                 QUERO O BÁSICO
               </Button>
             </motion.div>
@@ -407,26 +440,26 @@ export default function LandingPage() {
               initial={{ scale: 0.95 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
-              className="bg-white rounded-3xl p-1 border-2 border-ped-primary shadow-2xl relative z-10"
+              className="bg-white rounded-3xl p-1 border-4 border-ped-primary shadow-2xl relative z-10"
             >
-              <div className="absolute -top-4 left-0 right-0 flex flex-col items-center z-20 pointer-events-none">
-                <div className="bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-6 py-1 rounded-full text-sm font-bold shadow-md flex items-center gap-1 w-max mb-1">
-                  <Zap className="w-3 h-3 fill-white" /> MAIS VENDIDO
+              <div className="absolute -top-5 left-0 right-0 flex flex-col items-center z-20 pointer-events-none">
+                <div className="bg-gradient-to-r from-ped-primary to-ped-secondary text-white px-8 py-2 rounded-full text-base font-black shadow-lg flex items-center gap-2 w-max mb-1 animate-bounce">
+                  <Zap className="w-4 h-4 fill-white" /> MAIS VENDIDO
                 </div>
-                <div className="bg-white text-ped-primary border border-ped-primary/20 px-3 py-0.5 rounded-full text-[10px] font-bold shadow-sm uppercase tracking-wide">
+                <div className="bg-white text-ped-primary border-2 border-ped-primary px-4 py-1 rounded-full text-xs font-bold shadow-sm uppercase tracking-wide">
                   +2725 pessoas escolheram
                 </div>
               </div>
 
-              <div className="bg-gradient-to-b from-ped-light/50 to-white rounded-[20px] p-8 pt-10">
-                <h3 className="text-2xl font-bold text-ped-primary mb-2">Pacote Premium Completo</h3>
-                <div className="flex items-end gap-2 mb-4">
-                  <span className="text-gray-400 line-through text-lg">R$ 293</span>
-                  <span className="text-5xl font-black text-ped-primary">R$ 27</span>
+              <div className="bg-gradient-to-b from-ped-light/50 to-white rounded-[20px] p-8 pt-12 md:p-10 md:pt-14">
+                <h3 className="text-3xl font-bold text-ped-primary mb-2 leading-tight">Pacote Premium Completo</h3>
+                <div className="flex items-end gap-3 mb-4">
+                  <span className="text-gray-400 line-through text-2xl">R$ 293</span>
+                  <span className="text-6xl font-black text-ped-primary">R$ 27</span>
                 </div>
-                <p className="text-xs text-gray-500 uppercase font-bold tracking-wider mb-8">Pagamento Único</p>
+                <p className="text-sm text-gray-500 uppercase font-bold tracking-wider mb-8">Pagamento Único</p>
 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-4 mb-8">
                   {[
                     "+200 Dinâmicas Interativas de Pedagogia",
                     "+100 Atividades de caligrafia para imprimir",
@@ -437,21 +470,21 @@ export default function LandingPage() {
                     "Garantia de 7 dias incondicional",
                     "Atualizações mensais"
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm font-medium text-gray-700">
-                      <div className="bg-ped-primary rounded-full p-0.5 mt-0.5 shrink-0">
-                        <Check className="w-3 h-3 text-white" />
+                    <li key={i} className="flex items-start gap-3 text-base md:text-lg font-medium text-gray-800">
+                      <div className="bg-ped-primary rounded-full p-0.5 mt-1 shrink-0">
+                        <Check className="w-4 h-4 text-white" />
                       </div>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="bg-yellow-50 rounded-xl p-4 mb-8 border border-yellow-100">
-                  <p className="text-xs font-bold text-yellow-700 mb-3 uppercase flex items-center gap-2">
-                    <Award className="w-4 h-4" />
+                <div className="bg-yellow-50 rounded-2xl p-6 mb-8 border-2 border-yellow-200">
+                  <p className="text-sm font-black text-yellow-700 mb-4 uppercase flex items-center gap-2">
+                    <Award className="w-5 h-5" />
                     Bônus Incluídos:
                   </p>
-                  <ul className="space-y-2">
+                  <ul className="space-y-3">
                     {[
                       "BÔNUS: +120 Atividades de Caligrafia e Coordenação Motora",
                       "BÔNUS: +30 Atividades Lúdicas de Labirinto",
@@ -459,15 +492,15 @@ export default function LandingPage() {
                       "BÔNUS: +50 Desenhos Temáticos para Colorir",
                       "BÔNUS: 10 Certificados Pedagógicos para Alunos"
                     ].map((bonus, i) => (
-                      <li key={i} className="text-xs text-gray-700 flex gap-2 items-start leading-relaxed">
-                        <span className="text-yellow-500 font-bold text-[10px] mt-[2px]">★</span>
+                      <li key={i} className="text-sm font-medium text-gray-800 flex gap-2 items-start leading-snug">
+                        <span className="text-yellow-500 font-bold text-lg mt-[-2px]">★</span>
                         <span>{bonus.replace("BÔNUS: ", "")}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <Button className="w-full bg-ped-primary hover:bg-ped-primary/90 text-white font-bold text-lg rounded-xl py-8 shadow-xl shadow-ped-primary/20 animate-pulse">
+                <Button className="w-full bg-ped-primary hover:bg-ped-primary/90 text-white font-black text-xl rounded-xl py-8 shadow-xl shadow-ped-primary/20 animate-pulse transform hover:scale-[1.02] transition-transform">
                   QUERO O PREMIUM
                 </Button>
               </div>
@@ -479,7 +512,7 @@ export default function LandingPage() {
       {/* TESTIMONIALS */}
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-16">O que nossos clientes dizem:</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-16">O que nossos clientes dizem:</h2>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -487,17 +520,17 @@ export default function LandingPage() {
               { name: "Carla Menezes", role: "Mãe Educadora", img: testimonial2, text: "Faço homeschooling com meus filhos e esse material foi perfeito para trazer ludicidade. Super recomendo!" },
               { name: "João Henrique", role: "Pai de aluna de 7 anos", img: testimonial3, text: "Minha filha tinha muita dificuldade e agora pede para fazer as atividades. Valeu cada centavo." }
             ].map((t, i) => (
-              <Card key={i} className="border-0 shadow-lg bg-gray-50">
-                <CardContent className="pt-6 pb-8 px-6 text-center">
-                  <div className="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 border-4 border-white shadow-md">
+              <Card key={i} className="border-0 shadow-xl bg-gray-50 transform hover:-translate-y-2 transition-all duration-300">
+                <CardContent className="pt-8 pb-10 px-8 text-center">
+                  <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white shadow-lg">
                     <img src={t.img} alt={t.name} className="w-full h-full object-cover" />
                   </div>
-                  <div className="flex justify-center gap-1 mb-4 text-yellow-400">
-                    {[1,2,3,4,5].map(star => <Star key={star} className="w-4 h-4 fill-current" />)}
+                  <div className="flex justify-center gap-1 mb-6 text-yellow-400">
+                    {[1,2,3,4,5].map(star => <Star key={star} className="w-6 h-6 fill-current" />)}
                   </div>
-                  <p className="text-gray-600 italic mb-6 text-sm leading-relaxed">"{t.text}"</p>
-                  <h4 className="font-bold text-gray-900">{t.name}</h4>
-                  <p className="text-xs text-gray-500">{t.role}</p>
+                  <p className="text-gray-700 italic mb-8 text-lg leading-relaxed font-medium">"{t.text}"</p>
+                  <h4 className="font-bold text-xl text-gray-900">{t.name}</h4>
+                  <p className="text-sm text-gray-500 font-bold uppercase tracking-wide">{t.role}</p>
                 </CardContent>
               </Card>
             ))}
